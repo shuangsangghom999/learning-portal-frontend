@@ -12,12 +12,18 @@ export interface AdminActivityItem {
   tieuDe: string;
   moTa: string;
   luc: string;
+  /** Anh dai dien nguoi lam; rong thi hien chu viet tat. */
+  anh: string;
+  /** Tao sau lan cuoi mo muc nay - giao dien to noi dong nay. */
+  moi: boolean;
+  /** Chinh quan tri vien dang xem lam - giao dien ghi "Ban" thay ten. */
+  cuaBan: boolean;
 }
 
 export interface AdminActivitySection {
   /** So ban ghi moi tu lan cuoi mo trang cua muc nay. */
   moi: number;
-  /** Toi da 5 dong gan nhat. */
+  /** 10 dong gan nhat, KHONG phu thuoc moc da xem (co ca dong cu). */
   ganDay: AdminActivityItem[];
 }
 
@@ -26,7 +32,7 @@ export interface AdminActivity {
   muc: Record<AdminActivityKey, AdminActivitySection>;
 }
 
-/** Muc nao co gi moi. Viec chinh quan tri vien tu lam khong tinh. */
+/** Muc nao co gi moi. Viec chinh quan tri vien tu lam van hien va van dem. */
 export const getAdminActivity = (): Promise<AdminActivity> =>
   apiRequest("/admin/hoat-dong-moi", { method: "GET" });
 
