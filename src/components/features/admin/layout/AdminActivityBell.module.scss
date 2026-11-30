@@ -1,0 +1,192 @@
+// Cung bang mau trung tinh voi DashboardShell (shadcn neutral). Do chi dung cho
+// con so "moi" - dung nghia canh bao, de mat nhin thay ngay.
+
+$ink: #0a0a0a;
+$muted: #737373;
+$line: #e5e5e5;
+$accent: #f0f0f0;
+$alert: #ef4444;
+
+.box {
+  position: relative;
+}
+
+.trigger {
+  position: relative;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: $ink;
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: $accent;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #a3a3a3;
+    outline-offset: 2px;
+  }
+}
+
+.count {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background-color: $alert;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+  color: #fff;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  display: flex;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(520px, calc(100vh - 80px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow:
+    0 10px 30px -10px rgb(0 0 0 / 0.2),
+    0 2px 6px rgb(0 0 0 / 0.06);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid $line;
+  padding: 10px 14px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: $ink;
+}
+
+.markAll {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  font-size: 12px;
+  color: $muted;
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      color: $ink;
+      text-decoration: underline;
+    }
+  }
+}
+
+.body {
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 14px;
+  font-size: 13px;
+  text-align: center;
+  color: $muted;
+}
+
+.group + .group {
+  border-top: 1px solid $line;
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: $muted;
+
+  @media (hover: hover) {
+    &:hover {
+      color: $ink;
+    }
+  }
+}
+
+.groupLabel {
+  flex: 1;
+}
+
+.groupCount {
+  border-radius: 999px;
+  background-color: #fee2e2;
+  padding: 1px 8px;
+  font-size: 11px;
+  text-transform: none;
+  color: #b91c1c;
+}
+
+.list {
+  margin: 0;
+  padding: 0 0 6px;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: $ink;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: $accent;
+    }
+  }
+}
+
+.who strong {
+  font-weight: 600;
+}
+
+.what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #404040;
+}
+
+.time {
+  font-size: 12px;
+  color: $muted;
+}
+
+.more {
+  padding: 2px 14px 4px;
+  font-size: 12px;
+  color: $muted;
+}

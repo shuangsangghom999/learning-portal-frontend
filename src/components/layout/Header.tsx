@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
+import { brandForPath } from "./BrandLogo";
 import TopNav from "./TopNav";
 import IndividualsHeader from "./headers/IndividualsHeader";
 import BlogHeader from "./headers/BlogHeader";
@@ -42,7 +43,9 @@ export default function Header() {
   };
 
   return (
-    <header ref={ref} className={styles.header}>
+    // data-brand: nut dang nhap / dang ky va hover trong header doi mau theo
+    // khu (bien --brand trong globals.css).
+    <header ref={ref} className={styles.header} data-brand={brandForPath(pathname)}>
       <TopNav />
       {renderHeader()}
     </header>
