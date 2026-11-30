@@ -13,10 +13,16 @@ import {
 // Mot phut mot lan. apiRequest giu GET 30 giay nen hoi day hon cung khong moi hon.
 const POLL_MS = 60_000;
 
-/** Bo dem cua cac muc vua danh dau da xem (khong cho lan tai sau). */
+/**
+ * Cac muc vua danh dau da xem: xoa so moi va bo to noi, GIU danh sach gan day
+ * (khong cho lan tai sau). Truoc day xoa ca ganDay nen muc bien mat khoi chuong.
+ */
 const clearSections = (data: AdminActivity, keys: AdminActivityKey[]): AdminActivity => {
   const muc = { ...data.muc };
-  for (const k of keys) if (muc[k]) muc[k] = { moi: 0, ganDay: [] };
+  for (const k of keys) {
+    const s = muc[k];
+    if (s) muc[k] = { moi: 0, ganDay: s.ganDay.map((it) => ({ ...it, moi: false })) };
+  }
   return {
     muc,
     tong: ADMIN_ACTIVITY_ORDER.reduce((sum, k) => sum + (muc[k]?.moi ?? 0), 0),
