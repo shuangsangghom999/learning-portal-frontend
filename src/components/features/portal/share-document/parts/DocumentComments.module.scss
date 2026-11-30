@@ -1,9 +1,7 @@
 // Khu binh luan duoi trang chi tiet tai lieu.
 
 .khung {
-  margin-top: calc(var(--spacing) * 10);
-  border-top: 1px solid var(--color-slate-200);
-  padding-top: calc(var(--spacing) * 8);
+  // Khung trang bo goc boc ben ngoai (trang chi tiet) da lo le va vien.
 }
 
 .tieuDe {

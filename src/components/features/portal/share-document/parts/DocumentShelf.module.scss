@@ -91,6 +91,11 @@
   min-width: 0;
 }
 
+// O dau hang (vd. "Khám phá thêm") rong gap doi mot the.
+.leadItem {
+  grid-column: span 2;
+}
+
 @media (max-width: 64rem) {
   .ds {
     grid-auto-columns: calc((100% - 3 * var(--khoang)) / 4.2);

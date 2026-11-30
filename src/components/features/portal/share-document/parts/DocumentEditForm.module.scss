@@ -19,10 +19,16 @@
 }
 
 .nhan {
+  display: block;
   margin-top: calc(var(--spacing) * 2);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--color-slate-700);
+}
+
+.subLabel {
+  font-weight: 400;
+  color: var(--color-slate-500);
 }
 
 .o {
