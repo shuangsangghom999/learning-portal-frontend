@@ -117,12 +117,12 @@
   padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
   font-size: 0.85rem;
   font-weight: 500;
-  color: #5b8def;
+  color: var(--brand);
   cursor: pointer;
 
   @media (hover: hover) {
     &:hover {
-      background-color: #f1f7fe;
+      background-color: var(--brand-soft);
     }
   }
 }
